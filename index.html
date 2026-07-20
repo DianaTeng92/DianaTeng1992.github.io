@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Diana Teng — online wholesale business owner, yoga studio entrepreneur, and LASALLE graduate." />
+  <title>Diana Teng | Personal Website</title>
+
+  <style>
+    :root {
+      --red-dark: #7c0a18;
+      --red: #b5122b;
+      --red-light: #e85d75;
+      --cream: #fff8f5;
+      --white: #ffffff;
+      --ink: #26181b;
+      --muted: #765d63;
+      --line: rgba(181, 18, 43, 0.16);
+      --shadow: 0 20px 55px rgba(124, 10, 24, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(232, 93, 117, 0.14), transparent 34%),
+        var(--cream);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 248, 245, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--red-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: 1.03fr 0.97fr;
+      align-items: center;
+      gap: 70px;
+      padding: 80px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--red);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.12;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 6.8rem);
+      color: var(--red-dark);
+      margin-bottom: 22px;
+      letter-spacing: -0.045em;
+    }
+
+    .hero-title {
+      color: var(--red);
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 23px;
+      border-radius: 999px;
+      border: 1px solid var(--red);
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      box-shadow: 0 12px 30px rgba(181, 18, 43, 0.22);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--red-dark);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(124, 10, 24, 0.18);
+    }
+
+    .photo-wrap {
+      position: relative;
+      max-width: 470px;
+      justify-self: end;
+    }
+
+    .photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -18px 18px 18px -18px;
+      border: 2px solid var(--red-light);
+      border-radius: 38px 12px 38px 12px;
+      z-index: -1;
+    }
+
+    .profile-photo {
+      width: 100%;
+      display: block;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 38px 12px 38px 12px;
+      box-shadow: var(--shadow);
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 28px;
+      margin-bottom: 45px;
+      align-items: start;
+    }
+
+    .section-number {
+      color: var(--red-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding-top: 10px;
+    }
+
+    h2 {
+      color: var(--red-dark);
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      letter-spacing: -0.03em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: 0 12px 35px rgba(124, 10, 24, 0.07);
+    }
+
+    .card .label {
+      color: var(--red);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      color: var(--red-dark);
+      font-size: 1.65rem;
+      margin-bottom: 13px;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .education {
+      background: var(--red-dark);
+      color: var(--white);
+    }
+
+    .education h2,
+    .education .section-number,
+    .education .card h3,
+    .education .card .label {
+      color: var(--white);
+    }
+
+    .education .section-number {
+      opacity: 0.65;
+    }
+
+    .education .card {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: none;
+    }
+
+    .education .card p {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .contact-box {
+      background:
+        linear-gradient(135deg, rgba(124, 10, 24, 0.97), rgba(181, 18, 43, 0.9)),
+        var(--red-dark);
+      color: var(--white);
+      padding: clamp(38px, 7vw, 72px);
+      border-radius: 30px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 30px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-box h2 {
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .contact-box p {
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 650px;
+    }
+
+    .contact-number {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 900;
+      text-align: right;
+    }
+
+    .contact-number span {
+      display: block;
+      opacity: 0.7;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      padding: 34px 0 48px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 820px) {
+      .nav-inner {
+        min-height: 64px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding: 64px 0 85px;
+      }
+
+      .photo-wrap {
+        justify-self: center;
+        max-width: 390px;
+      }
+
+      .section-heading {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .grid,
+      .about-grid,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-number {
+        text-align: left;
+      }
+
+      section {
+        padding: 78px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#home">Diana Teng</a>
+      <ul class="nav-links">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="container hero">
+      <div>
+        <div class="eyebrow">Penang • Singapore</div>
+        <h1>Diana<br>Teng</h1>
+        <p class="hero-title">Online Wholesale Business Owner & Wellness Entrepreneur</p>
+        <p class="hero-copy">
+          I run an online wholesale business and have experience operating a yoga studio.
+          With a creative education from LASALLE College of the Arts, I enjoy combining
+          business, design and a balanced lifestyle.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#experience">View my experience</a>
+          <a class="btn btn-secondary" href="#contact">Contact me</a>
+        </div>
+      </div>
+
+      <div class="photo-wrap">
+        <img class="profile-photo" src="diana-profile.jpg" alt="Portrait of Diana Teng" />
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-number">01</div>
+          <h2>Experience</h2>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="label">Present</div>
+            <h3>Online Wholesale Business Owner</h3>
+            <p>
+              Managing a wholesale online store, including customer communication,
+              order coordination, supplier relationships and digital business operations.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="label">Entrepreneurial Experience</div>
+            <h3>Yoga Studio Operator</h3>
+            <p>
+              Experienced in running a yoga studio, supporting daily operations,
+              customer experience and a welcoming wellness community.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="education">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-number">02</div>
+          <h2>Education</h2>
+        </div>
+
+        <article class="card">
+          <div class="label">Graduate</div>
+          <h3>LASALLE College of the Arts</h3>
+          <p>
+            My arts education strengthened my creative thinking, visual awareness
+            and ability to turn ideas into practical projects.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-number">03</div>
+          <h2>About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="card">
+            <div class="label">Business</div>
+            <h3>Independent</h3>
+            <p>I value steady growth, practical decisions and long-term relationships.</p>
+          </article>
+
+          <article class="card">
+            <div class="label">Creativity</div>
+            <h3>Design Mindset</h3>
+            <p>My creative background influences how I approach branding and business.</p>
+          </article>
+
+          <article class="card">
+            <div class="label">Lifestyle</div>
+            <h3>Wellness</h3>
+            <p>I believe that discipline, health and balance support meaningful success.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>Let’s Connect</h2>
+            <p>
+              For business conversations, collaboration or professional networking,
+              you may contact me directly.
+            </p>
+          </div>
+
+          <a class="contact-number" href="https://wa.me/6586010956" target="_blank" rel="noopener noreferrer">
+            <span>WhatsApp / Phone</span>
+            8601 0956
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Diana Teng. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
